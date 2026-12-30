@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Executive Demo (Angular)
 
 Standalone Angular 19 app built from the animated hero design (`playground.html`).
@@ -21,3 +22,7 @@ All text lives in `src/app/content.ts` (placeholders marked `PLACEHOLDER`).
 - Pages: edit `src/app/page/` for layout. Wind/birds live in `src/app/scene/`; any element can sway with the wind via `[windSway]`.
 - Hero character images are in `src/assets/hero/`.
 - Fonts (Dancing Script, Plus Jakarta Sans) load from Google Fonts.
+=======
+# AboutUjjawal
+UjjawalPortfolio 
+>>>>>>> 8d1fdc579f10e02baf2185cdb711a8f9d2de2534
