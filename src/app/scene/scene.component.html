@@ -1,0 +1,48 @@
+<div class="sky"></div>
+
+<!-- Night sky: fades in over the day gradient; stars twinkle, one shooting star now and then -->
+<div class="sky-night"></div>
+<div class="stars" aria-hidden="true">
+  @for (s of stars; track $index) { <i [style]="s" [class.tw]="s.includes('--d:')"></i> }
+  <b class="shooting"></b>
+</div>
+
+<!-- Static background clouds -->
+<img class="bgc" src="assets/clouds/cloud-a.png" alt="" style="left:20%; top:39%; width:max(70px, 7vw)">
+<img class="bgc" src="assets/clouds/cloud-b.png" alt="" style="left:77%; top:40%; width:max(70px, 6.5vw)">
+<img class="bgc" src="assets/clouds/cloud-b.png" alt="" style="left:1%; top:56%; width:max(60px, 5.5vw)">
+<img class="bgc" src="assets/clouds/cloud-a.png" alt="" style="left:90%; top:64%; width:max(50px, 4.5vw); opacity:.8">
+<img class="bgc" src="assets/clouds/cloud-a.png" alt="" style="left:40%; top:14%; width:max(40px, 3.5vw); opacity:.6">
+
+<!-- Wind + birds -->
+<svg class="layer sky-fx" viewBox="0 0 1024 564" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="windGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path class="wind-arc-1" d="M 270 106 Q 512 78, 690 116" fill="none" stroke="url(#windGrad)" stroke-width="3.2" stroke-linecap="round"/>
+  <path class="wind-arc-2" d="M 235 126 Q 495 100, 715 130" fill="none" stroke="url(#windGrad)" stroke-width="2.1" stroke-linecap="round"/>
+
+  @for (s of streaks; track s.y) {
+    <g #streak opacity="0">
+      <path d="M 0 0 C 90 -10, 180 8, 280 -4" fill="none" stroke="url(#windGrad)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 40 14 C 110 8, 170 20, 230 12" fill="none" stroke="url(#windGrad)" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+  }
+
+  @for (f of flocks; track $index) {
+    <g class="flock" [style]="f.style">
+      @for (b of f.birds; track $index) {
+        <g [attr.transform]="b.t">
+          <g class="bird" [style]="b.style">
+            <path class="wing" d="M -11 3 Q -5 -6, 0 0 Q 5 -6, 11 3 Q 4 -1, 0 2 Q -4 -1, -11 3 Z" fill="#1E3A5F" opacity="0.78"/>
+          </g>
+        </g>
+      }
+    </g>
+  }
+</svg>

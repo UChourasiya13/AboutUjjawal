@@ -1,0 +1,34 @@
+:host { display: block; position: relative; z-index: 10; height: 100%; }
+.hero-stack { position: relative; z-index: 10; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 24px 26px; }
+.actor { position: relative; width: clamp(250px, 42vh, 420px); margin-bottom: 5vh; }
+.char-wrap { position: relative; z-index: 1; }
+.character-stage { position: relative; width: 100%; aspect-ratio: 4 / 5; transform-origin: 50% 92%; will-change: transform; }
+.char-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; will-change: opacity, transform; }
+.wave-hand { transform-origin: 31.9% 33.5%; } /* pivots at the wrist */
+.wave-ticks-svg { position: absolute; left: 13%; top: 9%; width: 9%; aspect-ratio: 1; pointer-events: none; will-change: opacity, transform; }
+.blink-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.eyelid { transform-box: fill-box; transform-origin: center top; transform: scaleY(0); }
+
+.sway { display: flex; flex-direction: column; align-items: center; will-change: transform; max-width: 100%; }
+.hero-name { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(44px, 8vh, 72px); line-height: 1.06; color: #fff; text-align: center; letter-spacing: .01em; text-shadow: 0 2px 4px rgba(21,90,170,.45), 0 6px 22px rgba(21,90,170,.4); margin-top: 2px; }
+.hero-role { font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--ink-2); text-align: center; letter-spacing: .01em; margin: 4px 0 18px; }
+
+
+
+
+/* Arrive: approach from a distance (also used when coming back from a section) */
+.hero-stack { transform-origin: 50% 32%; animation: approach .5s cubic-bezier(.2, .7, .3, 1) .06s backwards; }
+@keyframes approach {
+  from { opacity: 0; transform: scale(.7); }
+  55%  { opacity: 1; }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Leave (Home → section): one cloud forms under the feet (drawn by app.component), the camera
+   pushes in around the feet (--hox/--hoy are measured on click), name and nav fade, then the
+   character fades and the cloud carries on alone. */
+.hero-stack.out, .hero-stack.gone { transform-origin: var(--hox, 50%) var(--hoy, 45%); transform: scale(1.3); }
+.hero-stack.out { transition: transform .33s cubic-bezier(.4, 0, .8, .6); }
+.fade { transition: opacity .2s ease-in .1s; }
+.out .fade, .gone .fade { opacity: 0; }
+.hero-stack.gone { opacity: 0; transition: opacity .1s linear; }

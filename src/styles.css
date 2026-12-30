@@ -1,0 +1,70 @@
+/* ── Theme tokens. Day = the original look; night is switched by <html data-theme="night">
+   (ThemeService; set before boot by index.html so there is no flash). ── */
+:root {
+  color-scheme: light;
+  --body-bg: #439CF6;
+  --ink: #14213D; --ink-2: #1C2A40; --ink-3: #26364D; --badge-ink: #3B5578;
+  --muted: #4A5B73; --muted-2: #6B7C94; --dot: #8AA0BC; --dot-strong: #5B7AA3;
+  --accent: #2F6DB5; --accent-strong: #1F5FA8; --accent-ring: rgba(47, 109, 181, .25);
+  --line: rgba(70, 100, 140, .16); --line-mid: rgba(70, 100, 140, .2); --line-strong: rgba(70, 100, 140, .28); --line-dots: rgba(70, 100, 140, .35);
+  --chip: rgba(186, 208, 234, .5); --badge: rgba(186, 208, 234, .55);
+  --glass-a: rgba(196, 220, 246, .4); --glass-b: rgba(214, 232, 252, .5); --glass-c: rgba(226, 240, 254, .64);
+  --glass-border: rgba(255, 255, 255, .55); --glass-border-2: rgba(255, 255, 255, .7); --glass-inset: rgba(255, 255, 255, .5);
+  --card-a: rgba(214, 232, 252, .78); --card-b: rgba(232, 243, 255, .86);
+  --pill: rgba(232, 243, 255, .72); --pill-hover: rgba(255, 255, 255, .92);
+  --nav-bg: rgba(255, 255, 255, .80); --nav-border: rgba(255, 255, 255, .72); --nav-inset: rgba(255, 255, 255, .85);
+  --soft-hover: rgba(255, 255, 255, .6);
+  --btn-a: rgba(255, 255, 255, .95); --btn-b: rgba(232, 243, 255, .85); --btn-inset: rgba(255, 255, 255, .8); --btn-solid: #fff;
+  --sh-1: rgba(19, 86, 165, .14); --sh-2: rgba(19, 86, 165, .18); --sh-3: rgba(19, 86, 165, .3);
+  --veil-1: #F8FAFC; --veil-2: #EEF2F7; --veil-3: #E3EAF3;
+}
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --body-bg: #0E1A38;
+  --ink: #EAF1FB; --ink-2: #DCE6F5; --ink-3: #C4D2E8; --badge-ink: #BCD0EE;
+  --muted: #93A7C4; --muted-2: #7F93B0; --dot: #5F7799; --dot-strong: #8EB0E0;
+  --accent: #8EBBF5; --accent-strong: #B5D3FA; --accent-ring: rgba(142, 187, 245, .3);
+  --line: rgba(170, 195, 235, .14); --line-mid: rgba(170, 195, 235, .2); --line-strong: rgba(170, 195, 235, .26); --line-dots: rgba(170, 195, 235, .32);
+  --chip: rgba(120, 150, 205, .22); --badge: rgba(120, 150, 205, .28);
+  --glass-a: rgba(14, 26, 56, .5); --glass-b: rgba(18, 32, 66, .56); --glass-c: rgba(24, 40, 80, .62);
+  --glass-border: rgba(255, 255, 255, .12); --glass-border-2: rgba(255, 255, 255, .14); --glass-inset: rgba(255, 255, 255, .06);
+  --card-a: rgba(16, 28, 60, .84); --card-b: rgba(22, 38, 76, .9);
+  --pill: rgba(22, 38, 76, .66); --pill-hover: rgba(34, 56, 104, .85);
+  --nav-bg: rgba(18, 32, 66, .62); --nav-border: rgba(255, 255, 255, .12); --nav-inset: rgba(255, 255, 255, .08);
+  --soft-hover: rgba(255, 255, 255, .08);
+  --btn-a: rgba(44, 66, 116, .95); --btn-b: rgba(26, 42, 82, .9); --btn-inset: rgba(255, 255, 255, .12); --btn-solid: #E8F0FC;
+  --sh-1: rgba(0, 0, 0, .26); --sh-2: rgba(0, 0, 0, .32); --sh-3: rgba(0, 0, 0, .42);
+  --veil-1: #22325A; --veil-2: #18264A; --veil-3: #101A36;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--body-bg); color: var(--ink-2); -webkit-font-smoothing: antialiased;
+}
+
+/* Section flight: the small sky clouds leave the frame as the camera pushes in (see app.component) */
+app-scene .bgc { transition: opacity .35s ease-in; }
+app-scene.zoom-page .bgc { opacity: 0 !important; }
+app-scene.snap .bgc { transition: none; }
+/* While flying, the bird/wing animations would repaint the whole sky layer every frame and
+   compete with the cloud zoom for the GPU; they are hidden by the cloud/white anyway. */
+app-scene.flying .flock, app-scene.flying .bird, app-scene.flying .wing { animation-play-state: paused !important; }
+
+/* ── Day ↔ night switch: the new theme is revealed as a circle growing out of the sun/moon
+   (View Transitions API; --vt-x/--vt-y/--vt-r are set by ThemeService). ── */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: themeReveal .9s cubic-bezier(.45, 0, .2, 1); }
+@keyframes themeReveal {
+  from { clip-path: circle(0 at var(--vt-x, 88%) var(--vt-y, 9%)); }
+  to   { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 88%) var(--vt-y, 9%)); }
+}
+
+/* ── Night sky details (scene markup lives in scene.component) ── */
+app-scene .sky-night, app-scene .stars { opacity: 0; transition: opacity 1.2s ease; }
+:root[data-theme="night"] app-scene .sky-night, :root[data-theme="night"] app-scene .stars { opacity: 1; }
+:root[data-theme="night"] app-scene .bgc { filter: brightness(.58) saturate(.75); }
+:root[data-theme="night"] app-scene .flock { visibility: hidden; }  /* birds roost at night */
+:root[data-theme="night"] app-scene .sky-fx { opacity: .45; }       /* fainter wind */
+:root[data-theme="night"] .fly img { filter: brightness(.62) saturate(.8); }

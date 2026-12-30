@@ -1,0 +1,107 @@
+@for (k of [id()]; track k) {
+<div class="page" [class.rush]="t.phase() === 'page-out' || t.phase() === 'fly' || t.phase() === 'white'">
+ <div class="wrap">
+ <div class="mover" #mover>
+ <div class="float">
+  <section class="panel">
+    <h2>{{ title() }}</h2>
+
+    <div class="body">
+      @switch (id()) {
+        @case ('about') {
+          <div class="about">
+            <div class="about-main">
+              <p class="lead">@for (p of about.lead; track $index) {@if (isHl(p)) {<span class="hl">{{ p.hl }}</span>} @else {<span>{{ p }}</span>}}</p>
+              @for (p of about.paragraphs; track $index) { <p class="para">{{ p }}</p> }
+            </div>
+            <aside class="glance">
+              <div class="label">At a glance</div>
+              <dl>
+                @for (g of about.glance; track g.label) {
+                  <div><dt class="label">{{ g.label }}</dt>
+                    @if (g.clock) { <dd class="hl">{{ clock() }} {{ tz }}</dd> } @else { <dd>{{ g.value }}</dd> }
+                  </div>
+                }
+              </dl>
+            </aside>
+          </div>
+          <div class="label">Things I have shipped</div>
+          <ul class="shipped">@for (c of about.shipped; track c) { <li>{{ c }}</li> }</ul>
+          <p class="open">@for (p of about.openTo; track $index) {@if (isHl(p)) {<span class="hl">{{ p.hl }}</span>} @else {<span>{{ p }}</span>}}</p>
+          <div class="label">Toolbox</div>
+          <div class="toolbox">
+            @for (g of about.toolbox; track g.title) {
+              <div><h4>{{ g.title }}</h4><div class="chips">@for (c of g.items; track c) { <span class="chip">{{ c }}</span> }</div></div>
+            }
+          </div>
+        }
+        @case ('work') {
+          @for (c of work; track $index) {
+            <article class="block">
+              <header class="row"><h3>{{ c.name }}</h3><span class="meta">{{ c.period }}</span></header>
+              <div class="timeline">
+                @for (r of c.roles; track $index) {
+                  <div class="role">
+                    <div class="row"><h4>{{ r.title }}</h4><span class="meta">{{ r.period || c.place }}</span></div>
+                    @if (r.bullets.length) { <ul>@for (b of r.bullets; track $index) { <li>{{ b }}</li> }</ul> }
+                  </div>
+                }
+                @if (c.note) { <p class="note">{{ c.note }}</p> }
+              </div>
+            </article>
+          }
+        }
+        @case ('education') {
+          @for (e of education; track $index) {
+            <article class="block">
+              <header class="row start"><h3>{{ e.degree }}</h3>@if (e.badge) { <span class="badge">{{ e.badge }}</span> }</header>
+              <div class="timeline">
+                <h4>@for (p of e.school; track $index) {@if (isHl(p)) {<span class="hl">{{ p.hl }}</span>} @else {<span>{{ p }}</span>}}</h4>
+                <div class="row sub-row"><span class="place">{{ e.place }}</span>@if (e.right) { <span class="meta">{{ e.right }}</span> }</div>
+                <ul>@for (b of e.bullets; track $index) { <li>{{ b }}</li> }</ul>
+              </div>
+            </article>
+          }
+        }
+        @case ('projects') {
+          @for (p of projects; track $index) {
+            <article class="block project">
+              <header class="row"><h3>{{ p.title }}@if (p.subtitle) {<span class="proj-sub"> – {{ p.subtitle }}</span>}@if (p.featured) { <span class="star" aria-label="featured">●</span> }</h3><span class="meta">{{ p.period }}</span></header>
+              @if (p.summary) { <p class="para">{{ p.summary }}</p> }
+              @if (p.bullets?.length) { <ul class="proj-points">@for (b of p.bullets; track $index) { <li>{{ b }}</li> }</ul> }
+              @if (p.stack?.length) {
+                <div class="stack"><span class="label">Technology stack</span><div class="chips">@for (c of p.stack; track c) { <span class="chip">{{ c }}</span> }</div></div>
+              }
+              @if (p.link?.url) { <a class="ext" [href]="p.link!.url" target="_blank" rel="noopener">↗ {{ p.link!.label }}</a> }
+            </article>
+          }
+        }
+        @case ('contact') {
+          <article class="block contact">
+            <header class="row"><h3>{{ contact.title }}</h3><span class="meta">{{ contact.note }}</span></header>
+            <p class="para">{{ contact.blurb }}</p>
+            <ul class="links">
+              @for (l of contact.links; track l.label) {
+                <li><span>{{ l.label }}</span>
+                  <a [href]="l.url" [attr.target]="l.external ? '_blank' : null" rel="noopener">{{ l.value }} {{ l.external ? '↗' : '→' }}</a></li>
+              }
+            </ul>
+          </article>
+          <dl class="facts">
+            @for (f of contact.facts; track f.label) { <div><dt class="label">{{ f.label }}</dt><dd>{{ f.value }}</dd></div> }
+          </dl>
+        }
+      }
+    </div>
+  </section>
+  <footer class="foot">
+    <a class="pill" href="#/" (click)="go($event, '/')">← Home</a>
+    @if (next(); as n) {
+      <a class="pill" [href]="'#/' + n.id" (click)="go($event, '/' + n.id)">{{ n.label }} →</a>
+    }
+  </footer>
+ </div>
+ </div>
+ </div>
+</div>
+}

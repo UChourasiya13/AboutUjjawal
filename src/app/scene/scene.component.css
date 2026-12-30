@@ -1,0 +1,56 @@
+:host { position: fixed; inset: 0; z-index: 0; display: block; overflow: hidden; pointer-events: none; }
+.sky {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 89% 8%, rgba(232,249,255,.72) 0%, rgba(172,228,255,.34) 22%, rgba(67,156,246,0) 54%),
+    linear-gradient(180deg, #3592F4 0%, #50ADFB 48%, #76C5FE 100%);
+}
+/* Night sky (shown by styles.css when <html data-theme="night">) */
+.sky-night {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 88% 9%, rgba(170, 195, 255, .22) 0%, rgba(120, 150, 230, .08) 18%, rgba(40, 60, 120, 0) 42%),
+    radial-gradient(ellipse at 20% 110%, rgba(70, 90, 170, .35) 0%, rgba(30, 40, 90, 0) 60%),
+    linear-gradient(180deg, #070F26 0%, #0F1D44 45%, #1D3366 100%);
+}
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.stars i { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 4px rgba(255, 255, 255, .8); }
+.stars i.tw { animation: twinkle var(--d, 3s) ease-in-out infinite; animation-delay: var(--dl, 0s); }
+@keyframes twinkle { 0%, 100% { opacity: var(--o, .8); } 50% { opacity: .15; } }
+.shooting {
+  position: absolute; left: 62%; top: 12%; width: 120px; height: 1.6px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95));
+  transform: rotate(-24deg); animation: shoot 11s ease-in 4s infinite;
+}
+@keyframes shoot {
+  0%, 88%  { opacity: 0; transform: rotate(-24deg) translateX(0); }
+  90%      { opacity: 1; }
+  96%, 100% { opacity: 0; transform: rotate(-24deg) translateX(-38vw); }
+}
+.bgc { position: absolute; transform: translate(-50%, -50%); height: auto; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+@keyframes windRibbonA { 0% { stroke-dashoffset: 560; opacity: 0; } 18% { opacity: .72; } 72% { opacity: .58; } 100% { stroke-dashoffset: -560; opacity: 0; } }
+@keyframes windRibbonB { 0% { stroke-dashoffset: 480; opacity: 0; } 20% { opacity: .52; } 75% { opacity: .42; } 100% { stroke-dashoffset: -480; opacity: 0; } }
+.wind-arc-1 { stroke-dasharray: 270 300; animation: windRibbonA 11s cubic-bezier(.37,0,.63,1) infinite; }
+.wind-arc-2 { stroke-dasharray: 220 280; animation: windRibbonB 14s cubic-bezier(.37,0,.63,1) infinite; animation-delay: -5s; }
+
+/* Each flock crosses the sky once per cycle; --y sets its height. */
+@keyframes flockArc {
+  0%   { transform: translate3d(-240px, calc(var(--y) + 40px), 0); opacity: 0; }
+  6%   { opacity: .9; }
+  50%  { transform: translate3d(560px, calc(var(--y) - 30px), 0); opacity: .9; }
+  94%  { opacity: .9; }
+  100% { transform: translate3d(1300px, calc(var(--y) + 10px), 0); opacity: 0; }
+}
+.flock { animation: flockArc 30s linear infinite; will-change: transform, opacity; }
+
+/* Three nested layers per bird: position (attribute) > float (this) > wing flap */
+@keyframes birdFloat { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-4px,0); } }
+@keyframes wingFlap { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.22); } }
+.bird { animation: birdFloat var(--fd, 2.4s) ease-in-out infinite; animation-delay: var(--fdl, 0s); }
+.wing { transform-box: fill-box; transform-origin: center bottom; animation: wingFlap var(--fl, .44s) ease-in-out infinite; animation-delay: var(--fll, 0s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wind-arc-1, .wind-arc-2, .flock, .bird, .wing, .stars i, .shooting { animation: none !important; }
+}

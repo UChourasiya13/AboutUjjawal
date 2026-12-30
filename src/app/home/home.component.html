@@ -1,0 +1,26 @@
+<main class="hero-stack" [class.out]="t.phase() === 'home-out'" [class.gone]="t.phase() === 'fly' || t.phase() === 'white'">
+      <div class="actor">
+    <div class="char-wrap">
+<div class="character-stage" #stage>
+      <svg class="wave-ticks-svg" #ticks viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M 10 20 L 3 13" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 18 14 L 16 4" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 27 16 L 31 8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <img #waveBody class="char-layer" src="assets/hero/wave-body.png" alt="Ujjawal Chourasiya waving">
+      <img #waveHand class="char-layer wave-hand" src="assets/hero/wave-hand.png" alt="">
+      <img #namaste class="char-layer" src="assets/hero/namaste.png" alt="Ujjawal Chourasiya doing Namaste" style="opacity:0">
+      <svg class="blink-overlay" viewBox="0 0 640 800" aria-hidden="true">
+        <rect #lidL class="eyelid" x="284" y="156" width="24" height="14" rx="6" fill="#DDA076"/>
+        <rect #lidR class="eyelid" x="328" y="156" width="24" height="14" rx="6" fill="#DDA076"/>
+      </svg>
+    </div>
+    </div>
+  </div>
+
+    <div class="fade"><div class="sway" [windSway]="{ x: 3.6, r: 0.7, p: 0.5 }"><h1 class="hero-name">{{ profile.name }}</h1></div></div>
+    <div class="fade info"><div class="sway" [windSway]="{ x: 2.4, r: 0.45, p: 1.1 }">
+      <p class="hero-role">{{ profile.role }}</p>
+      <app-nav />
+    </div></div>
+</main>
